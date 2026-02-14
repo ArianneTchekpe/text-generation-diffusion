@@ -1,0 +1,196 @@
+.diffusion-visualizer {
+  margin-top: 3rem;
+  background: var(--color-surface);
+  border: 2px solid var(--color-border);
+  border-radius: 16px;
+  padding: 2rem;
+  box-shadow: var(--shadow-md);
+  animation: fadeIn 0.5s ease;
+}
+
+.visualizer-header {
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.visualizer-header h2 {
+  font-family: var(--font-display);
+  font-size: 1.75rem;
+  font-weight: 600;
+  color: var(--color-text);
+  margin-bottom: 0.5rem;
+}
+
+.visualizer-header p {
+  color: var(--color-text-dim);
+  font-size: 0.875rem;
+}
+
+.timeline {
+  margin: 2rem 0;
+  padding: 2rem 0;
+}
+
+.timeline-track {
+  position: relative;
+  height: 60px;
+  background: var(--color-surface-elevated);
+  border-radius: 30px;
+  border: 2px solid var(--color-border);
+}
+
+.timeline-progress {
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-primary), var(--color-accent));
+  border-radius: 30px;
+  transition: width 0.3s ease;
+  opacity: 0.3;
+}
+
+.timeline-step {
+  position: absolute;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  z-index: 10;
+}
+
+.step-marker {
+  width: 20px;
+  height: 20px;
+  background: var(--color-surface-elevated);
+  border: 3px solid var(--color-border);
+  border-radius: 50%;
+  transition: all 0.3s ease;
+}
+
+.timeline-step:hover .step-marker {
+  transform: scale(1.2);
+  border-color: var(--color-primary);
+}
+
+.timeline-step.active .step-marker {
+  width: 28px;
+  height: 28px;
+  background: linear-gradient(135deg, var(--color-primary), var(--color-accent));
+  border-color: var(--color-primary);
+  box-shadow: 0 0 0 4px rgba(0, 217, 255, 0.2);
+}
+
+.step-label {
+  font-size: 0.75rem;
+  color: var(--color-text-dim);
+  font-weight: 700;
+  white-space: nowrap;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.timeline-step:hover .step-label,
+.timeline-step.active .step-label {
+  opacity: 1;
+}
+
+.step-content {
+  margin-top: 2rem;
+}
+
+.step-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1rem;
+  background: var(--color-surface-elevated);
+  border-radius: 8px;
+  margin-bottom: 1.5rem;
+}
+
+.step-number {
+  font-family: var(--font-display);
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--color-text);
+}
+
+.timestep-value {
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  color: var(--color-primary);
+  background: var(--color-bg);
+  padding: 0.5rem 1rem;
+  border-radius: 6px;
+}
+
+.step-texts {
+  display: grid;
+  gap: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.step-text-card {
+  background: var(--color-bg);
+  border: 1px solid var(--color-border);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.step-card-header {
+  padding: 0.75rem 1rem;
+  background: var(--color-surface-elevated);
+  border-bottom: 1px solid var(--color-border);
+  font-size: 0.875rem;
+  font-weight: 700;
+  color: var(--color-text-dim);
+}
+
+.step-text {
+  font-family: var(--font-mono);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  color: var(--color-text);
+  white-space: pre-wrap;
+  word-wrap: break-word;
+  margin: 0;
+  padding: 1.5rem;
+}
+
+.step-navigation {
+  display: flex;
+  gap: 1rem;
+  justify-content: center;
+}
+
+.nav-button {
+  background: var(--color-surface-elevated);
+  color: var(--color-text);
+  border: 2px solid var(--color-border);
+  padding: 0.75rem 2rem;
+  border-radius: 8px;
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.nav-button:hover:not(:disabled) {
+  background: var(--color-primary);
+  color: var(--color-bg);
+  border-color: var(--color-primary);
+  transform: translateY(-2px);
+}
+
+.nav-button:disabled {
+  opacity: 0.3;
+  cursor: not-allowed;
+}

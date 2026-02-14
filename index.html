@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Text Diffusion - Projet Master 1 IA</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@600;800&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Space Mono', monospace;
+            background: linear-gradient(135deg, #0a0e1a 0%, #1a1f3a 100%);
+            color: #e2e8f0;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        
+        header {
+            text-align: center;
+            padding: 4rem 0;
+            position: relative;
+        }
+        
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #00d9ff, #ff006e);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 1rem;
+            animation: glow 2s ease-in-out infinite;
+        }
+        
+        @keyframes glow {
+            0%, 100% { filter: drop-shadow(0 0 10px rgba(0, 217, 255, 0.5)); }
+            50% { filter: drop-shadow(0 0 20px rgba(0, 217, 255, 0.8)); }
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #94a3b8;
+            margin-bottom: 2rem;
+        }
+        
+        .badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d9ff, #8b5cf6);
+            padding: 0.5rem 1.5rem;
+            border-radius: 30px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            margin: 0 0.5rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        
+        .section {
+            background: rgba(22, 27, 46, 0.6);
+            border: 2px solid #2d3748;
+            border-radius: 16px;
+            padding: 2rem;
+            margin: 2rem 0;
+            backdrop-filter: blur(10px);
+        }
+        
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            color: #00d9ff;
+            margin-bottom: 1rem;
+        }
+        
+        h3 {
+            font-size: 1.3rem;
+            color: #ff006e;
+            margin-top: 1.5rem;
+            margin-bottom: 0.5rem;
+        }
+        
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin: 1.5rem 0;
+        }
+        
+        .card {
+            background: rgba(30, 37, 56, 0.8);
+            border: 1px solid #2d3748;
+            border-radius: 12px;
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .card:hover {
+            border-color: #00d9ff;
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.2);
+        }
+        
+        .card h4 {
+            color: #00d9ff;
+            margin-bottom: 0.5rem;
+        }
+        
+        .feature-list {
+            list-style: none;
+            padding-left: 0;
+        }
+        
+        .feature-list li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+        
+        .feature-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            color: #10b981;
+            font-weight: bold;
+        }
+        
+        .code-block {
+            background: #0a0e1a;
+            border: 1px solid #2d3748;
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+        }
+        
+        .highlight {
+            color: #ff006e;
+            font-weight: bold;
+        }
+        
+        .stats {
+            display: flex;
+            justify-content: space-around;
+            flex-wrap: wrap;
+            margin: 2rem 0;
+        }
+        
+        .stat {
+            text-align: center;
+            padding: 1rem;
+        }
+        
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #00d9ff, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            color: #94a3b8;
+            font-size: 0.9rem;
+        }
+        
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(135deg, #00d9ff, #8b5cf6);
+            color: #0a0e1a;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            text-decoration: none;
+            font-weight: bold;
+            margin: 1rem 0.5rem;
+            transition: all 0.3s ease;
+        }
+        
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(0, 217, 255, 0.4);
+        }
+        
+        footer {
+            text-align: center;
+            padding: 3rem 0;
+            color: #94a3b8;
+            border-top: 2px solid #2d3748;
+            margin-top: 4rem;
+        }
+        
+        .tech-stack {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+        }
+        
+        .tech-badge {
+            background: rgba(0, 217, 255, 0.1);
+            border: 2px solid #00d9ff;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Text Diffusion</h1>
+            <p class="subtitle">Neural Text Generation via Diffusion Models</p>
+            <div>
+                <span class="badge">Master 1 IA</span>
+                <span class="badge">Full-Stack</span>
+                <span class="badge">Deep Learning</span>
+            </div>
+        </header>
+
+        <div class="section">
+            <h2>🎯 Objectif du Projet</h2>
+            <p>Développer un système complet de génération de texte utilisant des modèles de diffusion, avec une architecture moderne et une interface utilisateur interactive. Ce projet démontre l'application des techniques de diffusion (popularisées par Stable Diffusion) au domaine du texte.</p>
+        </div>
+
+        <div class="section">
+            <h2>📊 Statistiques</h2>
+            <div class="stats">
+                <div class="stat">
+                    <div class="stat-number">~890K</div>
+                    <div class="stat-label">Paramètres du Modèle</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">2400+</div>
+                    <div class="stat-label">Lignes de Code</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">1000</div>
+                    <div class="stat-label">Timesteps de Diffusion</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-number">20+</div>
+                    <div class="stat-label">Fichiers</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🛠️ Technologies Utilisées</h2>
+            <div class="tech-stack">
+                <div class="tech-badge">PyTorch 2.1</div>
+                <div class="tech-badge">Flask 3.0</div>
+                <div class="tech-badge">React 18.2</div>
+                <div class="tech-badge">Transformers</div>
+                <div class="tech-badge">Python 3.8+</div>
+                <div class="tech-badge">Node.js</div>
+                <div class="tech-badge">CSS3</div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>✨ Fonctionnalités Principales</h2>
+            <div class="grid">
+                <div class="card">
+                    <h4>🧠 Modèle de Diffusion</h4>
+                    <ul class="feature-list">
+                        <li>Architecture Transformer</li>
+                        <li>1000 timesteps</li>
+                        <li>Cosine schedule</li>
+                        <li>Time conditioning</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>🎨 Interface Moderne</h4>
+                    <ul class="feature-list">
+                        <li>Design Aurora</li>
+                        <li>Animations fluides</li>
+                        <li>Responsive</li>
+                        <li>UX intuitive</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>📈 Visualisation</h4>
+                    <ul class="feature-list">
+                        <li>Étapes de diffusion</li>
+                        <li>Timeline interactive</li>
+                        <li>Progression temps réel</li>
+                        <li>Comparaison</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>⚙️ Configuration</h4>
+                    <ul class="feature-list">
+                        <li>Température ajustable</li>
+                        <li>Longueur variable</li>
+                        <li>Multi-échantillons</li>
+                        <li>API REST</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏗️ Architecture</h2>
+            <h3>Modèle de Diffusion</h3>
+            <div class="code-block">
+Input (Random Noise)
+    ↓
+[Timestep 1000 → ... → Timestep 0]
+    ↓
+Embeddings Layer
+    ↓
+Positional Encoding
+    ↓
+Time Conditioning
+    ↓
+Transformer Blocks (x4)
+├── Multi-Head Attention
+├── Layer Normalization  
+└── Feed Forward Network
+    ↓
+Output Projection
+    ↓
+<span class="highlight">Generated Text</span>
+            </div>
+
+            <h3>Stack Technologique</h3>
+            <div class="grid">
+                <div class="card">
+                    <h4>Backend (Python)</h4>
+                    <ul class="feature-list">
+                        <li>text_diffusion_model.py</li>
+                        <li>train_model.py</li>
+                        <li>app.py (Flask API)</li>
+                        <li>demo.py</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>Frontend (React)</h4>
+                    <ul class="feature-list">
+                        <li>GenerationControls</li>
+                        <li>TextDisplay</li>
+                        <li>DiffusionVisualizer</li>
+                        <li>ModelInfo</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🚀 Installation Rapide</h2>
+            <div class="code-block">
+# Cloner le projet
+cd text-diffusion-project
+
+# Linux/Mac
+chmod +x start.sh
+./start.sh
+
+# Windows
+start.bat
+            </div>
+            <p style="margin-top: 1rem;">Le script automatique va :</p>
+            <ul class="feature-list">
+                <li>Installer toutes les dépendances</li>
+                <li>Entraîner le modèle</li>
+                <li>Démarrer le backend (port 5000)</li>
+                <li>Démarrer le frontend (port 3000)</li>
+            </ul>
+        </div>
+
+        <div class="section">
+            <h2>📚 Documentation</h2>
+            <div class="grid">
+                <div class="card">
+                    <h4>README.md</h4>
+                    <p>Documentation complète du projet avec architecture, installation, et guide d'utilisation</p>
+                </div>
+                <div class="card">
+                    <h4>INSTALLATION.md</h4>
+                    <p>Guide d'installation rapide avec résolution de problèmes</p>
+                </div>
+                <div class="card">
+                    <h4>PRESENTATION.md</h4>
+                    <p>Présentation académique détaillée avec aspects scientifiques</p>
+                </div>
+                <div class="card">
+                    <h4>Code Comments</h4>
+                    <p>Code entièrement commenté et documenté</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🎓 Apprentissages</h2>
+            <div class="grid">
+                <div class="card">
+                    <h4>Deep Learning</h4>
+                    <p>Modèles de diffusion, Transformers, embeddings, schedules de bruit</p>
+                </div>
+                <div class="card">
+                    <h4>Full-Stack</h4>
+                    <p>Backend Flask, Frontend React, API REST, state management</p>
+                </div>
+                <div class="card">
+                    <h4>Design</h4>
+                    <p>CSS moderne, animations, UX/UI, design systems</p>
+                </div>
+                <div class="card">
+                    <h4>DevOps</h4>
+                    <p>Scripts automation, environnements virtuels, déploiement</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>📖 Références Académiques</h2>
+            <ul class="feature-list">
+                <li><strong>Diffusion-LM</strong> (2022) - Stanford University</li>
+                <li><strong>DDPM</strong> (2020) - UC Berkeley</li>
+                <li><strong>Attention Is All You Need</strong> (2017) - Google Brain</li>
+                <li><strong>Score-Based Generative Modeling</strong> (2021) - Stanford</li>
+            </ul>
+        </div>
+
+        <div class="section" style="text-align: center;">
+            <h2>🎯 Prêt à Démarrer ?</h2>
+            <p style="margin: 1rem 0;">Téléchargez le projet complet et commencez à explorer les modèles de diffusion !</p>
+            <a href="#" class="cta-button">📥 Télécharger le Projet</a>
+            <a href="#" class="cta-button">📚 Voir la Documentation</a>
+        </div>
+
+        <footer>
+            <p><strong>Projet Master 1 Intelligence Artificielle</strong></p>
+            <p>Text Generation by Diffusion Models</p>
+            <p style="margin-top: 1rem; opacity: 0.7;">© 2024 - Tous droits réservés</p>
+        </footer>
+    </div>
+</body>
+</html>
